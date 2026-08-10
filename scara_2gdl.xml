@@ -1,0 +1,272 @@
+<mujoco model="SCARA_2GDL">
+
+    <compiler
+        angle="degree"
+        meshdir="assets_prototipo_1"
+        autolimits="true"/>
+
+    <option
+        timestep="0.002"
+        gravity="0 0 -9.81"
+        integrator="implicitfast"
+        iterations="30"/>
+
+    <asset>
+
+        <!-- ============================= -->
+        <!-- ESCENARIO                     -->
+        <!-- ============================= -->
+
+        <texture
+            name="groundplane"
+            type="2d"
+            builtin="checker"
+            rgb1="0.18 0.33 0.55"
+            rgb2="0.28 0.46 0.70"
+            width="512"
+            height="512"/>
+
+        <material
+            name="groundplane"
+            texture="groundplane"
+            texrepeat="25 25"
+            reflectance="0.25"/>
+
+
+        <!-- ============================= -->
+        <!-- BASE DEL ROBOT SCARA          -->
+        <!-- ============================= -->
+        
+        <!-- BASE -->
+        <mesh
+            name="base_collision_mesh"
+            file="Base_colision.stl"
+            scale="0.001 0.001 0.001"/>
+
+        <mesh
+            name="base_visual_mesh"
+            file="Base_visual.stl"
+            scale="0.001 0.001 0.001"/>
+
+        <!-- BRAZO -->
+        <mesh
+            name="brazo_collision_mesh"
+            file="Brazo_colision.stl"
+            scale="0.001 0.001 0.001"/>
+
+        <mesh
+            name="brazo_visual_mesh"
+            file="Brazo_visual.stl"
+            scale="0.001 0.001 0.001"/>
+
+        <!-- ANTEBRAZO -->
+        <mesh
+            name="antebrazo_collision_mesh"
+            file="Antebrazo_colision.stl"
+            scale="0.001 0.001 0.001"/>
+
+        <mesh
+            name="antebrazo_visual_mesh"
+            file="Antebrazo_visual.stl"
+            scale="0.001 0.001 0.001"/>
+
+    </asset>
+
+
+    <worldbody>
+
+        <!-- ============================= -->
+        <!-- ILUMINACIÓN                   -->
+        <!-- ============================= -->
+
+        <light
+            pos="0 0 4"
+            dir="0 0 -1"
+            directional="true"
+            diffuse="0.6 0.6 0.6"
+            specular="0.15 0.15 0.15"/>
+
+
+        <!-- ============================= -->
+        <!-- PISO                          -->
+        <!-- ============================= -->
+
+        <geom
+            name="piso"
+            type="plane"
+            size="5 5 0.1"
+            material="groundplane"/>
+
+
+        <!-- ============================= -->
+        <!-- BASE FIJA DEL SCARA           -->
+        <!-- ============================= -->
+
+        <body
+            name="base_scara"
+            pos="0 0 0">
+
+            <!-- Malla visual de la base -->
+            <geom
+                name="base_visual"
+                type="mesh"
+                mesh="base_visual_mesh"
+                pos="0 0 0"
+                euler="90 0 0"
+
+                contype="0"
+                conaffinity="0"
+                density="0"
+
+                rgba="0.75 0.75 0.78 1"/>
+
+            <geom
+                name="base_collision"
+                type="mesh"
+                mesh="base_collision_mesh"
+                pos="0 0 0"
+                euler="90 0 0"
+
+                mass="1.0"
+                contype="1"
+                conaffinity="1"
+                friction="0.8 0.05 0.001"
+
+                rgba="0.2 0.4 0.4 0"/>
+
+            <!-- ================================= -->
+            <!-- PRIMER BRAZO DEL SCARA            -->
+            <!-- ================================= -->
+
+            <body
+                name="brazo_1"
+                pos="0 0 0">
+
+                <!-- Articulación del primer servo -->
+                <joint
+                    name="joint_1"
+                    type="hinge"
+                    pos="0.0001 -0.0011 -0.051"
+                    axis="0 0 1"
+                    range="-90 90"
+                    damping="1"
+                    armature="0.002"/>
+
+                <!-- Marcador visual del eje -->
+                <site
+                    name="eje_joint_1"
+                    type="cylinder"
+                    pos="0.0001 -0.0011 -0.051"
+                    size="0.002 0.02"
+                    rgba="1 1 0 1"/>
+
+                <geom
+                    name="brazo_1_visual"
+                    type="mesh"
+                    mesh="brazo_visual_mesh"
+                    pos="0 0 0"
+                    euler="90 0 0"
+
+                    contype="0"
+                    conaffinity="0"
+                    density="0"
+
+                    rgba="0.75 0.75 0.78 1"/>
+
+                <!-- STL físico del brazo -->
+                <geom
+                    name="brazo_1_collision"
+                    type="mesh"
+                    mesh="brazo_collision_mesh"
+                    pos="0 0 0"
+                    euler="90 0 0"
+                    mass="0.20"
+                    contype="1"
+                    conaffinity="1"
+                    friction="0.8 0.05 0.001"
+                    rgba="0.8 0.2 0.2 0"/>
+
+                <!-- ================================= -->
+                <!-- SEGUNDO ESLABÓN: ANTEBRAZO        -->
+                <!-- ================================= -->
+
+                <body
+                    name="antebrazo"
+                    pos="0 0 0">
+
+                    <!-- Segunda articulación del SCARA -->
+                    <joint
+                        name="joint_2"
+                        type="hinge"
+                        pos="0.00005 0.1324 0.1"
+                        axis="0 0 1"
+                        range="-90 90"
+                        damping="1"
+                        armature="0.002"/>
+
+                    <!-- Marcador del eje -->
+                    <site
+                        name="eje_joint_2"
+                        type="cylinder"
+                        pos="0.00005 0.1324 0.1"
+                        size="0.002 0.02"
+                        rgba="0 0 1 0"/>
+
+                    <!-- Malla visual del antebrazo -->
+                    <geom
+                        name="antebrazo_visual"
+                        type="mesh"
+                        mesh="antebrazo_visual_mesh"
+                        pos="0 0 0"
+                        euler="90 0 0"
+
+                        contype="0"
+                        conaffinity="0"
+                        density="0"
+
+                        rgba="0.75 0.75 0.78 1"/>
+
+                    <!-- Colisión del antebrazo -->
+                    <geom
+                        name="antebrazo_collision"
+                        type="mesh"
+                        mesh="antebrazo_collision_mesh"
+                        pos="0 0 0"
+                        euler="90 0 0"
+                        mass="0.20"
+                        contype="1"
+                        conaffinity="1"
+                        friction="0.8 0.05 0.001"
+                        rgba="0.2 0.7 0.2 0"/>
+
+                </body>
+
+            </body>
+
+        </body>
+
+    </worldbody>
+
+    <actuator>
+
+        <!-- Motor del primer brazo del SCARA -->
+        <position
+            name="servo_1"
+            joint="joint_1"
+            gear="57.2957795"
+            kp="0.0061"
+            ctrlrange="-90 90"
+            forcerange="-0.0873 0.0873"/>
+
+        <!-- Motor de la segunda articulación -->
+        <position
+            name="servo_2"
+            joint="joint_2"
+            gear="57.2957795"
+            kp="0.0061"
+            ctrlrange="-90 90"
+            forcerange="-0.0873 0.0873"/>
+
+    </actuator>
+
+</mujoco>
